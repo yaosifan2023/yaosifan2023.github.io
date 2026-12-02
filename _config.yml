@@ -25,6 +25,8 @@ filename_case: 0
 render_drafts: false
 post_asset_folder: false
 relative_link: false
+skip_render:
+  - "fanbuddy/**"
 future: true
 syntax_highlighter: highlight.js
 highlight:

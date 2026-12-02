@@ -40,6 +40,7 @@ nav:
   display_title: true
   fixed: false
 menu:
+  FanBuddy 工作台: /fanbuddy/ || fas fa-robot
   首页: / || fas fa-home
   归档: /archives/ || fas fa-archive
   标签: /tags/ || fas fa-tags
