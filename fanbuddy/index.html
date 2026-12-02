@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FanBuddy 工作台 · fan 的博客</title>
+<meta name="description" content="下载并在 Windows 本机运行 FanBuddy 工作台。">
+<style>
+:root{color-scheme:light;--ink:#233a2e;--muted:#526959;--green:#32674d;--line:#cddfce}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;background:radial-gradient(ellipse at 80% 5%,#f7fbe8,transparent 46%),linear-gradient(145deg,#dcecf1,#edf6eb 58%,#dae9d4)}
+main{width:min(760px,calc(100% - 36px));margin:0 auto;padding:44px 0 60px}a{color:var(--green)}a:focus-visible{outline:2px solid var(--green);outline-offset:4px}a.back{text-decoration:none;font-weight:600}
+.hero{margin:52px 0 26px}h1{font-size:clamp(33px,6vw,58px);line-height:1.15;letter-spacing:-.06em;margin:0 0 14px}p{margin:0 0 14px;color:var(--muted)}.links{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.links a{display:inline-block;padding:9px 15px;border-radius:10px;border:1px solid var(--line);background:#fffdf8;text-decoration:none;font-weight:650}.links .primary{background:var(--green);color:white;border-color:var(--green)}
+section{padding:22px 24px;background:#fffdf9;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 32px #22493413}h2{margin:0 0 8px;font-size:21px}ol{padding-left:21px;margin:0 0 14px}pre{overflow-x:auto;background:#eef4ec;border:1px solid #d7e5d6;border-radius:8px;padding:9px;font-size:13px}code{font-family:Consolas,monospace}.note{font-size:13px;margin:16px 0 0}
+</style>
+</head>
+<body><main>
+<a class="back" href="/">← 返回博客</a>
+<header class="hero">
+  <h1>FanBuddy 工作台</h1>
+  <p>一个在 Windows 本机运行的 AI 工作台，支持流式对话、会话历史、模型切换和技能下载。</p>
+  <div class="links">
+    <a class="primary" href="./FanBuddy.zip" download>下载 Windows 项目</a>
+    <a href="https://github.com/yaosifan2023/yaosifan2023.github.io/tree/source/fanbuddy">查看 GitHub 源码</a>
+  </div>
+</header>
+<section aria-labelledby="start">
+  <h2 id="start">在本机启动</h2>
+  <ol>
+    <li>安装 Python，解压 ZIP 后，在解压出的 FanBuddy 文件夹里打开 PowerShell。</li>
+    <li>运行下面的命令。首次运行时会安装依赖。</li>
+  </ol>
+  <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -Port 8766</code></pre>
+  <div class="links"><a href="http://127.0.0.1:8766/">打开本机工作台</a></div>
+  <p class="note">GitHub Pages 提供下载。对话由本机 FastAPI 服务运行，模型配置可在工作台右下角添加。</p>
+</section>
+</main></body></html>
+
