@@ -319,3 +319,5 @@ main:has(#dashboard:not([hidden]) .conversation:not([hidden])) .content {
 .online-connect { margin: 3px 0 14px; padding: 5px 14px; border: 1px solid #bed4c3; border-radius: 9px; background: #fafff8; color: var(--green); font-weight: 650; }
 .online-connect:hover { background: #dceadb; }
 .online-download { align-self: flex-start; margin: 0 8px 14px; color: var(--green); font-size: 12px; text-underline-offset: 3px; }
+
+a.online-connect { display: inline-block; text-decoration: none; }
