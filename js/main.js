@@ -1018,3 +1018,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('shuoshuo:rendered', forPostFn)
 })
+
+void import('/js/blog-search.js?v=1').catch(() => {});
