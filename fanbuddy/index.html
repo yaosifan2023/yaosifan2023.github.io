@@ -24,19 +24,26 @@ section{padding:22px 24px;background:#fffdf9;border:1px solid var(--line);border
     <a href="https://fanbuddy-zhipu-relay.validcacao512.chatgpt.site">共享工作台</a>
     <a href="https://github.com/yaosifan2023/yaosifan2023.github.io/tree/source/fanbuddy">查看 GitHub 源码</a>
   </div>
-  <p class="note">共享工作台支持智谱。可以登录保存自己的 API Key，选择仅自己使用或共享给其他人。</p>
+  <p class="note">共享工作台支持多家模型服务。可以登录保存自己的 API Key，选择仅自己使用或共享给其他人。</p>
 </header>
 <section aria-labelledby="start">
-  <h2 id="start">下载源码并在本机运行</h2>
+  <h2 id="start">下载桌面版</h2>
+  <p>解压整个文件夹，双击 FanBuddy 启动。Windows 打开 FanBuddy.exe，Mac 打开 FanBuddy.app。</p>
   <div class="links">
-    <a href="./FanBuddy-Windows.zip" download>Windows 源码包</a>
-    <a href="./FanBuddy-macOS.zip" download>macOS 源码包</a>
+    <a class="primary" href="https://github.com/yaosifan2023/yaosifan2023.github.io/releases/download/fanbuddy-desktop/FanBuddy-Windows.zip">Windows 64 位</a>
+    <a href="https://github.com/yaosifan2023/yaosifan2023.github.io/releases/download/fanbuddy-desktop/FanBuddy-macOS-Apple-Silicon.zip">macOS · Apple 芯片</a>
+    <a href="https://github.com/yaosifan2023/yaosifan2023.github.io/releases/download/fanbuddy-desktop/FanBuddy-macOS-Intel.zip">macOS · Intel</a>
   </div>
-  <p class="note">安装 Python，解压后在 FanBuddy 目录运行对应命令。</p>
-  <p>Windows · PowerShell</p>
-  <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -Port 8766</code></pre>
-  <p>macOS · 终端</p>
-  <pre><code>bash start-mac.sh</code></pre>
+  <details style="margin-top: 18px;">
+    <summary>源码与手动启动</summary>
+    <div class="links">
+      <a href="./FanBuddy-Windows.zip" download>Windows 源码包</a>
+      <a href="./FanBuddy-macOS.zip" download>macOS 源码包</a>
+    </div>
+    <p class="note">安装 Python，解压后在 FanBuddy 目录执行对应命令。</p>
+    <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -Port 8766</code></pre>
+    <pre><code>bash start-mac.sh</code></pre>
+  </details>
 </section>
 </main></body></html>
 
