@@ -1,3 +1,4 @@
+import asyncio
 import os
 import socket
 import sys
@@ -28,6 +29,8 @@ def server_config():
 
 
 def main():
+    if sys.platform == "win32":
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     if "--self-test" in sys.argv:
         assert any(route.path == "/api/config" for route in app.routes)
         listener = socket.socket()
