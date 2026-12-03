@@ -737,12 +737,7 @@ modelFilter.addEventListener("input", () => {
 });
 
 byId("add-provider").addEventListener("click", () => {
-  picker.open = false;
-  providerForm.reset();
-  byId("provider-hint").hidden = true;
-  clearDiscovery();
-  picker.querySelector("summary").focus();
-  providerDialog.showModal();
+  location.assign("https://fanbuddy-zhipu-relay.validcacao512.chatgpt.site/");
 });
 providerDialog.addEventListener("close", () => {
   providerForm.reset();
