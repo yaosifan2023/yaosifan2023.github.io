@@ -4,6 +4,10 @@ import sys
 import threading
 import time
 import webbrowser
+from urllib.request import ProxyHandler, build_opener
+
+import uvicorn.loops.asyncio
+import uvicorn.protocols.http.h11_impl
 from pathlib import Path
 
 from uvicorn import Config, Server
@@ -26,7 +30,27 @@ def server_config():
 def main():
     if "--self-test" in sys.argv:
         assert any(route.path == "/api/config" for route in app.routes)
-        assert "FanBuddy" in (Path(__file__).parent / "web" / "index.html").read_text(encoding="utf-8-sig")
+        listener = socket.socket()
+        listener.bind(("127.0.0.1", 0))
+        url = "http://127.0.0.1:{}/".format(listener.getsockname()[1])
+        server = Server(server_config())
+        thread = threading.Thread(target=lambda: server.run(sockets=[listener]), daemon=True)
+        thread.start()
+        try:
+            for _ in range(100):
+                if server.started:
+                    break
+                if not thread.is_alive():
+                    raise RuntimeError("Server stopped before it was ready")
+                time.sleep(0.05)
+            opener = build_opener(ProxyHandler({}))
+            for path, expected in [("", b"FanBuddy"), ("api/config", b"model_options")]:
+                with opener.open(url + path, timeout=4) as result:
+                    assert expected in result.read()
+        finally:
+            server.should_exit = True
+            thread.join(timeout=3)
+            listener.close()
         return
     import tkinter as tk
     from tkinter import ttk
