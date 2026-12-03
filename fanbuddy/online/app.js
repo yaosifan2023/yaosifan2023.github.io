@@ -818,4 +818,4 @@ const initialThread = /^#task-([0-9]+)$/.exec(location.hash);
 if (initialThread) openThread(Number(initialThread[1]));
 
 
-byId("online-connect").addEventListener("click", () => byId("add-provider").click());
+
