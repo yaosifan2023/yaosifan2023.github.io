@@ -1,7 +1,7 @@
 # Hexo 站点配置
 title: 欢迎来到fan的博客
-subtitle: 记录学习与生活
-description: 姚思凡的个人博客 - Java、数据分析与学习笔记
+subtitle: ""
+description: Java、数据库和数据分析笔记
 keywords: 博客,Java,数据分析,学习笔记
 author: 姚思凡
 language: zh-CN
@@ -57,3 +57,8 @@ deploy:
   type: git
   repo: https://github.com/yaosifan2023/yaosifan2023.github.io.git
   branch: master
+
+search:
+  path: search.json
+  field: post
+  content: true

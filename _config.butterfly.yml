@@ -8,10 +8,8 @@ aside:
   position: right
   card_author:
     enable: true
-    description: 保持学习，保持热爱
   card_announcement:
-    enable: true
-    content: 欢迎来到我的小站 🎉
+    enable: false
   card_recent_post:
     enable: true
     limit: 5
@@ -29,7 +27,6 @@ footer:
   owner:
     enable: true
     since: 2024
-  custom_text: 每天进步一点点
   copyright: true
 
 # -----------
@@ -68,11 +65,15 @@ readmode:
 # 功能
 # -----------
 
-# 本地搜索（配合 hexo-generator-searchdb）
+# 搜索弹窗使用 Hexo 生成的文章索引。
 search:
-  use: local
-  placeholder: 搜索文章…
-  preload: true
+  use:
+
+inject:
+  head:
+    - '<link rel="stylesheet" href="/css/blog-search.css?v=1">'
+  bottom:
+    - '<script type="module" src="/js/blog-search.js?v=1"></script>'
 
 # 文章目录
 toc:
