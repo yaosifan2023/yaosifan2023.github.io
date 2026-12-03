@@ -1,0 +1,62 @@
+name: FanBuddy desktop downloads
+on:
+  workflow_dispatch:
+  push:
+    branches: [source]
+    paths:
+      - '.github/workflows/fanbuddy-desktop.yml'
+      - 'fanbuddy/desktop/**'
+permissions:
+  contents: read
+concurrency:
+  group: fanbuddy-desktop
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            archive: Windows
+            bundle: Windows
+          - runner: macos-15
+            archive: macOS
+            bundle: macOS-Apple-Silicon
+          - runner: macos-15-intel
+            archive: macOS
+            bundle: macOS-Intel
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python fanbuddy/desktop/package.py prepare ${{ matrix.archive }}
+      - run: python -m pip install -r desktop-build/FanBuddy/requirements.txt "pyinstaller>=6.11,<7"
+      - run: python fanbuddy/desktop/package.py build ${{ matrix.bundle }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FanBuddy-${{ matrix.bundle }}
+          path: desktop-build/FanBuddy-${{ matrix.bundle }}.zip
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: binaries
+          merge-multiple: true
+      - name: Publish desktop downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view fanbuddy-desktop >/dev/null 2>&1; then
+            gh release upload fanbuddy-desktop binaries/*.zip --clobber
+          else
+            gh release create fanbuddy-desktop binaries/*.zip --target "${GITHUB_SHA}" --title "FanBuddy Desktop" --notes "Windows x64 and macOS Apple Silicon / Intel builds."
+          fi
